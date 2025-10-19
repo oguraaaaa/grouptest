@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>mapmenu</title>
+	<style>
+	    body {
+	      font-family: sans-serif;
+	    }
+
+	    /* 特定のエリア */
+	    .hover-area {
+	      width: 200px;
+	      height: 200px;
+	      background-color: lightblue;
+	      position: relative;
+	      margin: 100px auto;
+	      text-align: center;
+	      line-height: 200px;
+	      cursor: pointer;
+	    }
+
+	    /* ポップアップ */
+	    .popup-box {
+	      display: none;
+	      position: absolute;
+	      top: -10px;
+	      left: 150px;
+	      width: 200px;
+		  max-height: 250px;
+		   overflow-y: auto; /* はみ出したらスクロール表示 */
+
+
+	      background-color: #fff;
+	      border: 1px solid #ccc;
+	      padding: 10px;
+	      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+	      z-index: 100;
+		  line-height: normal;
+	    }
+
+	    .popup-box img {
+	      width: 100%;
+	      height: auto;
+		  margin-bottom: 0px;
+	    }
+
+	    .popup-box p {
+	      margin-top: 0px;
+	      font-size: 10px;
+		  line-height: 1.2;
+	    }
+	  </style>
+	</head>
+	<body>
+
+	<div class="hover-area" id="trigger">
+	  マウスをここに
+	  <div class="popup-box" id="popup">
+	    <img src="/egypticon.jpg" alt="説明画像">
+	    <p>世界最古の文明のひとつ「古代エジプト文明」が栄えた国。国土の3分の2を砂漠が占め、スフィンクス、ピラミッドなどが有名。首都はカイロ。</p>
+	  </div>
+	</div>
+
+	<script>
+	  const trigger = document.getElementById('trigger');
+	  const popup = document.getElementById('popup');
+
+	  trigger.addEventListener('mouseenter', () => {
+	    popup.style.display = 'block';
+	  });
+
+	  trigger.addEventListener('mouseleave', () => {
+	    popup.style.display = 'none';
+	  });
+	</script>
+	
+</body>
+</html>
